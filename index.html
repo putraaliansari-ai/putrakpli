@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="device">
+  <div class="brand"><span>Model KX-01</span><span>●</span></div>
+
+  <div class="screen" id="screen">
+    <div id="history"></div>
+    <div id="display">0</div>
+  </div>
+
+  <div class="keys">
+    <button class="fn" data-action="clear">AC</button>
+    <button class="fn" data-action="negate">±</button>
+    <button class="fn" data-action="percent">%</button>
+    <button class="op" data-action="divide">÷</button>
+
+    <button data-action="num" data-value="7">7</button>
+    <button data-action="num" data-value="8">8</button>
+    <button data-action="num" data-value="9">9</button>
+    <button class="op" data-action="multiply">×</button>
+
+    <button data-action="num" data-value="4">4</button>
+    <button data-action="num" data-value="5">5</button>
+    <button data-action="num" data-value="6">6</button>
+    <button class="op" data-action="subtract">−</button>
+
+    <button data-action="num" data-value="1">1</button>
+    <button data-action="num" data-value="2">2</button>
+    <button data-action="num" data-value="3">3</button>
+    <button class="op" data-action="add">+</button>
+
+    <button class="zero" data-action="num" data-value="0">0</button>
+    <button data-action="decimal">,</button>
+    <button class="equals" data-action="equals">=</button>
+  </div>
+
+  <div class="footer-note">Ketuk atau ketik untuk menghitung</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+:root{
+  --bg: #15171c;
+  --panel: #23262e;
+  --panel-2: #2b2f39;
+  --screen: #191c22;
+  --text: #eef0f3;
+  --muted: #8a8f9c;
+  --amber: #f2a93b;
+  --amber-dim: #7a5a24;
+  --teal: #57c7b8;
+  --danger: #e0654f;
+  --key-shadow: #0e0f13;
+}
+
+*{ box-sizing: border-box; }
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:
+    radial-gradient(circle at 20% -10%, #2a2e38 0%, transparent 45%),
+    radial-gradient(circle at 100% 100%, #1c2b29 0%, transparent 45%),
+    var(--bg);
+  font-family: 'Inter', sans-serif;
+  padding: 24px;
+}
+
+.device{
+  width: 340px;
+  background: linear-gradient(160deg, var(--panel) 0%, #1c1f26 100%);
+  border-radius: 28px;
+  padding: 22px;
+  box-shadow:
+    0 30px 60px -20px rgba(0,0,0,0.6),
+    inset 0 1px 0 rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.05);
+  animation: deviceIn .5s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes deviceIn{
+  from{ opacity:0; transform: translateY(18px) scale(.97); }
+  to{ opacity:1; transform: translateY(0) scale(1); }
+}
+
+.brand{
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2px 6px 14px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.brand span:last-child{ color: var(--amber); }
+
+.screen{
+  background: var(--screen);
+  border-radius: 16px;
+  padding: 22px 18px 16px;
+  margin-bottom: 18px;
+  box-shadow: inset 0 3px 10px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(255,255,255,0.03);
+  position: relative;
+  overflow: hidden;
+  min-height: 104px;
+  display:flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.screen::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.015) 0px,
+    rgba(255,255,255,0.015) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events:none;
+  animation: flicker 5s ease-in-out infinite;
+}
+
+.screen.flash::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: radial-gradient(circle at 100% 100%, rgba(242,169,59,0.35), transparent 70%);
+  animation: flashPulse .4s ease-out;
+  pointer-events:none;
+}
+
+@keyframes flicker{
+  0%, 92%, 100%{ opacity: 1; }
+  94%{ opacity: .55; }
+  96%{ opacity: 1; }
+}
+
+@keyframes flashPulse{
+  from{ opacity: 1; }
+  to{ opacity: 0; }
+}
+
+#history{
+  font-family: 'Space Mono', monospace;
+  color: var(--muted);
+  font-size: 13px;
+  min-height: 16px;
+  text-align: right;
+  word-break: break-all;
+  opacity: 0.85;
+  transition: transform .15s ease, opacity .15s ease;
+}
+
+#display{
+  font-family: 'Space Mono', monospace;
+  color: var(--text);
+  font-size: 38px;
+  font-weight: 700;
+  text-align: right;
+  text-shadow: 0 0 14px rgba(242,169,59,0.18);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transform-origin: right center;
+}
+
+#display.pop{
+  animation: displayPop .16s ease-out;
+}
+#display.result{
+  animation: displayResult .35s ease-out;
+  text-shadow: 0 0 22px rgba(242,169,59,0.55);
+}
+#display.error{
+  animation: shake .35s ease;
+  color: var(--danger);
+  text-shadow: 0 0 16px rgba(224,101,79,0.4);
+}
+
+@keyframes displayPop{
+  0%{ transform: scale(1); }
+  40%{ transform: scale(1.06); }
+  100%{ transform: scale(1); }
+}
+@keyframes displayResult{
+  0%{ transform: scale(.9); opacity: .4; }
+  60%{ transform: scale(1.08); opacity: 1; }
+  100%{ transform: scale(1); }
+}
+@keyframes shake{
+  0%, 100%{ transform: translateX(0); }
+  20%{ transform: translateX(-6px); }
+  40%{ transform: translateX(6px); }
+  60%{ transform: translateX(-4px); }
+  80%{ transform: translateX(4px); }
+}
+
+.keys{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+button{
+  position: relative;
+  overflow: hidden;
+  border:none;
+  outline:none;
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--panel-2);
+  border-radius: 12px;
+  padding: 16px 0;
+  cursor: pointer;
+  box-shadow:
+    0 3px 0 var(--key-shadow),
+    0 6px 10px -4px rgba(0,0,0,0.5);
+  transition: transform .08s ease, box-shadow .08s ease, background .15s ease, filter .15s ease;
+  -webkit-tap-highlight-color: transparent;
+  will-change: transform;
+}
+button:hover{
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow:
+    0 4px 0 var(--key-shadow),
+    0 8px 14px -4px rgba(0,0,0,0.55);
+}
+button:active,
+button.pressed{
+  transform: translateY(3px) scale(.97);
+  box-shadow: 0 0 0 var(--key-shadow), 0 2px 4px -2px rgba(0,0,0,0.5);
+  filter: brightness(.95);
+}
+
+/* ripple */
+.ripple{
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  transform: scale(0);
+  opacity: .6;
+  pointer-events: none;
+  animation: rippleAnim .5s ease-out forwards;
+}
+@keyframes rippleAnim{
+  to{ transform: scale(3.2); opacity: 0; }
+}
+
+.fn{
+  background: #343846;
+  color: var(--teal);
+}
+.fn .ripple{ background: rgba(87,199,184,0.45); }
+
+.op{
+  background: linear-gradient(160deg, #b8802f, var(--amber-dim));
+  color: #1a1206;
+}
+.op .ripple{ background: rgba(255,255,255,0.55); }
+.op.pressed{
+  box-shadow: 0 0 0 var(--key-shadow), 0 0 16px 2px rgba(242,169,59,0.5);
+}
+
+.zero{ grid-column: span 2; }
+.equals{
+  background: linear-gradient(160deg, var(--amber), #c9832a);
+  color: #1a1206;
+  font-size: 20px;
+}
+.equals.pressed{
+  box-shadow: 0 0 0 var(--key-shadow), 0 0 22px 4px rgba(242,169,59,0.7);
+}
+
+.clear{ color: var(--danger); }
+.clear.pressed{
+  box-shadow: 0 0 0 var(--key-shadow), 0 0 16px 2px rgba(224,101,79,0.5);
+}
+
+.footer-note{
+  text-align:center;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-top: 16px;
+  text-transform: uppercase;
+  opacity: .6;
+}
+
+@media (prefers-reduced-motion: reduce){
+  button, .device, .screen::after, #display, #history{
+    animation: none !important;
+    transition: none !important;
+  }
+  .ripple{ display: none; }
+}
+
+@media (max-width: 380px){
+  .device{ width: 100%; }
+}   
